@@ -1,0 +1,38 @@
+@startuml Dienstleistungsverwaltung
+left to right direction
+
+actor "Besucher" as A_Visitor
+actor "Mitglied" as A_Member
+actor "Administrator" as A_Admin
+actor "Gast" as A_Guest
+
+A_Member -up-|> A_Visitor
+A_Guest -up-|> A_Visitor
+A_Admin -up-|> A_Member
+
+rectangle "Webanwendung Dienstleistungsverwaltung" {
+    usecase "Personendaten verwalten" as UC_manageData
+    usecase "Login" as UC_login
+    usecase "Terminvorschläge abrufen" as UC_viewAppointments
+    usecase "Dienstleistung buchen" as UC_bookService
+    usecase "Dienstleistungsarten verwalten" as UC_manageServiceTypes
+    usecase "Registrieren" as UC_register
+}
+
+A_Visitor -- UC_viewAppointments
+
+A_Guest -- UC_register
+
+A_Member -- UC_manageData
+A_Member -- UC_login
+A_Member -- UC_bookService
+
+A_Admin -- UC_manageServiceTypes
+
+UC_manageData <.. UC_login : extends
+UC_bookService <.. UC_login : extends
+UC_manageServiceTypes <.. UC_login : extends
+
+UC_bookService ..> UC_viewAppointments : includes
+
+@enduml

@@ -1,0 +1,35 @@
+@startuml Fingerabdruckscan
+
+|Auftraggeber|
+start
+:Fingerabdruck versenden;
+
+|Operator|
+:Qualität überprüfen;
+
+if () then ([ok])
+    :Suche durchführen;
+    if () then ([else])
+        :Info senden \n(kein Treffer);
+        stop
+    else ([Treffer])
+        fork
+            :Report erstellen;
+        fork again
+            :Auftragsdaten versenden;
+            |Supervisor|
+            :Auftragsdaten protokollieren;
+            :Protokoll fertig>
+            end
+            |Operator|
+            :Protokoll fertig<
+        end fork
+        :Report versenden;
+        stop
+    endif
+else ([else])
+    :Information senden \n(schlechte Qualität);
+    stop
+endif
+
+@enduml

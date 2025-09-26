@@ -1,0 +1,43 @@
+@startuml Informationsveranstaltungen
+
+start
+:\t<<callActivity>>\nBearbeitung vorbereiten;
+fork
+    :Raumverfügbarkeit prüfen;
+fork again
+    :Dozentverfügbarkeit prüfen;
+end fork
+
+if () then ([Ressourcen verfügbar])
+    :Einladung versenden;
+else ([else])
+    :Absagen;
+    stop
+endif
+
+:2 Woche vor Veranstaltung\nBestätigung vorhanden prüfen;
+if () then ([else])
+    :Erinnerung versenden;
+    :1 Woche vor Veranstaltung\nBestätigung vorhanden prüfen;
+    if () then ([else])
+        :Absagen;
+        stop
+    else ([Bestätigung\nvorhanden])
+    endif
+else ([Bestätigung\nvorhanden])
+endif
+
+:Veranstaltung durchführen;
+
+if () then ([Führung\nvereinbart])
+    :Führung durchführen;
+else ([else])
+endif
+
+:Teilnehmer verabschieden;
+
+:Raum freigeben;
+
+stop
+
+@enduml

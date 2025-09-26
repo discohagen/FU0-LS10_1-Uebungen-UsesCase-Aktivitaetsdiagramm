@@ -1,0 +1,40 @@
+@startuml Fahrradkurier
+
+|Auftraggeber|
+start
+:Auftrag erteilen;
+
+|Zentrale|
+:Auftragsdaten erfassen;
+:Auftrag weiterleiten;
+
+|Kurier|
+fork
+    :Genauen Auftragsdaten erfassen;
+    :Genauen Auftragsdaten übermitteln;
+    |Zentrale|
+    :Auftragsdaten abgleichen;
+    end
+    |Kurier|
+fork again
+    :Sendung abholen;
+    :Fahrt durchführen;
+endfork
+
+:Sendung abliefern;
+if () then ([Quittierung gewünscht])
+    |Empfänger|
+    :Sendung quittieren;
+else ([else])
+endif
+
+|Kurier|
+:Kurierfahrt abgeschlossen>
+end
+
+|Zentrale|
+:Kurierfahrt abgeschlossen<
+:Rechnung erstellen;
+stop
+
+@enduml

@@ -1,0 +1,45 @@
+@startuml Kletterhalle
+
+|Routenschrauber|
+|Veranstalter|
+|Teilnehmer|
+:Link<
+:Anmelden;
+end
+
+|Veranstalter|
+start
+
+repeat
+    :Kletterhalle anfragen;
+repeat while () is ([else]) not ([verfügbar])
+
+:Kletterhalle reservieren;
+fork
+    :Schrauber beauftragen;
+    |Routenschrauber|
+    :Auftrag annehmen;
+    :Routen schrauben;
+    |Veranstalter|
+    :Routen abnehmen;
+fork again
+    |Veranstalter|
+    :Onlineanmeldeformular stellen;
+    :Link>
+
+end fork
+
+:Qualifikation starten;
+|Teilnehmer|
+:Route klettern;
+:Ergebnis>
+end
+
+|Veranstalter|
+:Ergebnis<
+:Ergebnisse auswerten;
+:Zum Finale Einladen;
+:Finale durchführen;
+stop
+
+@enduml

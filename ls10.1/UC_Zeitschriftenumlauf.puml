@@ -1,0 +1,43 @@
+@startuml zeitschriftenumlauf
+left to right direction
+
+actor "Mitarbeiter" as A_Ma
+actor "Bibliothek" << System >> as A_Bib
+actor "Zeitschriftenumlauf-System" << System >> as A_System
+
+rectangle Zeitschriftenumlauf {
+    usecase UC_register as "Zeitschrift registrieren"
+    usecase UC_evaluate as "Zeitschrift auswerten"
+    usecase UC_record as "Beiträge erfassen"
+    usecase UC_create as "Umlaufzettel erstellen"
+    usecase UC_read as "Zeitschrift lesen"
+    usecase UC_return as "Zeitschrift zurückgeben"
+    usecase UC_archive as "Zeitschrift archivieren"
+
+    note right of UC_create
+        enthält Namen der
+        lesenden Mitarbeiter
+    endnote
+
+    note right of UC_record
+        für interessant
+        befundene Beiträge
+    endnote
+}
+
+A_Bib -- UC_register
+A_Bib -- UC_archive
+A_Ma -- UC_evaluate
+A_Ma -- UC_record
+A_Ma -- UC_create
+A_Ma -- UC_read
+A_Ma -- UC_return
+A_System -- UC_create
+
+UC_return ..> UC_archive : includes
+
+UC_evaluate <.. UC_register : extends
+UC_record <.. UC_evaluate : extends
+UC_read <.. UC_create : extends
+
+@enduml

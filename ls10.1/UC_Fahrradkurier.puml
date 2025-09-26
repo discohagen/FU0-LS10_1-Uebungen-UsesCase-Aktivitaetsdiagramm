@@ -1,0 +1,51 @@
+@startuml Fahrradkurier
+left to right direction
+
+actor Auftraggeber
+actor Kurierdienst
+actor Empfänger
+
+rectangle "Kurierfahrt" {
+    usecase UC_instruct as "Auftrag erteilen"
+    usecase UC_collectData as "Sendungsdaten erfassen"
+    usecase UC_transport as "Sendung transportieren"
+    usecase UC_deliver as "Sendung zustellen"
+    usecase UC_wishConformation as "Quittierung erbitten"
+    usecase UC_Confirmation as "Sendung quittieren"
+    usecase UC_end as "Kurierfahrt beenden"
+    usecase UC_generateInvoice as "Rechnung erstellen"
+
+    note right of UC_collectData
+        u.a. Gewicht
+    end note
+
+    note right of UC_transport
+        innerhalb des Stadtgebiets
+    end note
+}
+
+Auftraggeber -- UC_instruct
+Kurierdienst <- UC_instruct
+
+Kurierdienst -- UC_collectData
+
+Kurierdienst -- UC_transport
+
+Kurierdienst -- UC_deliver
+Empfänger <- UC_deliver
+
+Auftraggeber -- UC_wishConformation
+
+UC_Confirmation <.. UC_wishConformation : extends
+
+Empfänger -- UC_Confirmation
+Kurierdienst -- UC_Confirmation
+
+Kurierdienst -- UC_end
+
+Kurierdienst -- UC_generateInvoice
+Auftraggeber <- UC_generateInvoice
+
+UC_end ..> UC_generateInvoice : includes
+
+@enduml
